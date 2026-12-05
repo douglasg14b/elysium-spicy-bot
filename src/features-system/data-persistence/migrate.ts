@@ -1,3 +1,5 @@
+// First, so everything after it logs as JSON lines (see its header).
+import '../logging/installStructuredLogging';
 import { Migrator } from 'kysely';
 
 import { database } from './database';

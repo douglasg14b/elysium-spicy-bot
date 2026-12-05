@@ -1,3 +1,5 @@
+// First, so everything after it logs as JSON lines (see its header).
+import './features-system/logging/installStructuredLogging';
 import { Events, InteractionType } from 'discord.js';
 import { DISCORD_CLIENT } from './discordClient';
 import { BOT_CONFIG } from './botConfig';

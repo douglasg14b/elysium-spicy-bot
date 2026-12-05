@@ -14,4 +14,8 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 RUN pnpm build:web
 RUN chmod +x src/scripts/dockerEntrypoint.sh
 
+# Node prints its warnings as plain text; the process logs them as JSON lines instead
+# (src/features-system/logging/installStructuredLogging.ts).
+ENV NODE_NO_WARNINGS=1
+
 ENTRYPOINT ["src/scripts/dockerEntrypoint.sh"]

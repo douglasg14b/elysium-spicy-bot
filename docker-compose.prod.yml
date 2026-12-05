@@ -48,6 +48,9 @@ services:
             # `pulumi stack output tunnelToken --show-secrets` in infra/. A secret: anyone
             # holding it can serve this hostname. Same name in Coolify as cloudflared reads.
             TUNNEL_TOKEN: ${TUNNEL_TOKEN}
+            # One JSON object per line ({"level","message","time"}, the bot's field names too),
+            # for Fluent Bit to ship to OpenObserve.
+            TUNNEL_LOG_OUTPUT: json
         depends_on:
             discord-spicy-bot:
                 condition: service_healthy
