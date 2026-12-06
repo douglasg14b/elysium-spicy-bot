@@ -10,8 +10,8 @@ services:
         init: true # tiny init to forward signals & reap children
         stop_grace_period: 15s # give time to logout cleanly
         healthcheck:
-            test: ['CMD', 'pnpm', 'tsx', 'src/healthcheck/healthcheck.ts']
-            interval: 10s
+            test: ['CMD', 'node', 'src/healthcheck/healthcheck.mjs']
+            interval: 30s
             timeout: 3s
             retries: 3
             start_period: 30s # ample time for first login
