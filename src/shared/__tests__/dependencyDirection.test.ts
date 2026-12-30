@@ -28,6 +28,7 @@ const GUARDED_PATHS = [
     join(SRC_DIR, 'shared', 'resourceKey.ts'),
     join(SRC_DIR, 'features-system', 'guild-uploads'),
     join(SRC_DIR, 'features-system', 'member-names'),
+    join(SRC_DIR, 'features-system', 'guild-names'),
     join(SRC_DIR, 'shared', 'perGuildQueue.ts'),
 ] as const;
 

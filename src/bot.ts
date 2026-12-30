@@ -13,6 +13,7 @@ import { initBirthdayFeature, startBirthdayAnnouncementScheduler, stopBirthdayAn
 import { initActivityTracking } from './features-system/activity';
 import { initGuildAllowlist } from './features-system/guild-allowlist';
 import { initMemberNames } from './features-system/member-names';
+import { initGuildNames } from './features-system/guild-names';
 import { initLeveling, stopLeveling } from './features/leveling';
 import { initWarnings } from './features/warnings';
 import { initFlows, stopFlowRunScheduler } from './features/flows';
@@ -42,6 +43,10 @@ initActivityTracking();
 // Remember who each member is, after they leave too, so the dashboard can name an id.
 // Sweeps every allowed server's members once the client is ready.
 initMemberNames();
+
+// Remember what each server and channel is called, deleted channels included, so a query
+// over any table holding a guild or channel id can join to a name.
+initGuildNames();
 
 // Initialize leveling system handlers
 initLeveling();

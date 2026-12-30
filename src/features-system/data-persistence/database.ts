@@ -35,6 +35,7 @@ import { ActivityEventsTable } from '../activity/data/activityEventsSchema';
 import { ActivityRecorderSessionsTable } from '../activity/data/activityRecorderSessionsSchema';
 import { MemberNamesTable } from '../member-names/data/memberNamesSchema';
 import { MemberAvatarsTable } from '../member-names/data/memberAvatarsSchema';
+import { ChannelNamesTable, GuildNamesTable } from '../guild-names/data/guildNamesSchema';
 import { ChatAgentConfigTable } from '../../features/chat-agent/data/chatAgentConfigSchema';
 import {
     ChatAgentSessionPostsTable,
@@ -71,6 +72,8 @@ export interface Database {
     activity_recorder_sessions: ActivityRecorderSessionsTable;
     member_names: MemberNamesTable;
     member_avatars: MemberAvatarsTable;
+    guild_names: GuildNamesTable;
+    channel_names: ChannelNamesTable;
     chat_agent_config: ChatAgentConfigTable;
     chat_agent_sessions: ChatAgentSessionsTable;
     chat_agent_session_turns: ChatAgentSessionTurnsTable;
@@ -147,6 +150,9 @@ function getDatabaseClient() {
                 // No boolean or JSON columns, so absent from both sqlite-only plugins below.
                 // `bytes` is a Buffer on both drivers, as `guild_uploads.bytes` is.
                 member_avatars: ['fetchedAt'],
+                // No boolean or JSON columns, so absent from both sqlite-only plugins below.
+                guild_names: ['leftAt', 'firstSeenAt', 'updatedAt'],
+                channel_names: ['deletedAt', 'firstSeenAt', 'updatedAt'],
                 chat_agent_config: ['createdAt', 'updatedAt'],
                 chat_agent_sessions: ['startedAt', 'lastActiveAt'],
                 chat_agent_session_turns: ['createdAt'],
